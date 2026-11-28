@@ -197,7 +197,7 @@ ApplicationWindow {
 
                 // Actions represented as delegates
                 ItemDelegate {
-                    text: qsTr("Create new file")
+                    text: qsTr("Create file")
                     icon.name: "document-new-symbolic"
                     Layout.fillWidth: true
                     onClicked: {
@@ -207,7 +207,7 @@ ApplicationWindow {
                 }
 
                 ItemDelegate {
-                    text: qsTr("Open existing file")
+                    text: qsTr("Open file")
                     icon.name: "document-open-symbolic"
                     Layout.fillWidth: true
                     onClicked: {
@@ -218,7 +218,7 @@ ApplicationWindow {
 
                 ItemDelegate {
                     id: recentlyOpenedDelegate
-                    text: qsTr("Recently opened ...")
+                    text: qsTr("Recently opened")
                     icon.name: "document-open-recent-symbolic"
                     Layout.fillWidth: true
                     visible: nativeInterface.recentFiles.length > 0
@@ -245,7 +245,7 @@ ApplicationWindow {
                     }
 
                     ItemDelegate {
-                        text: qsTr("Clear recently opened files")
+                        text: qsTr("Clear")
                         icon.name: "edit-clear-symbolic"
                         Layout.fillWidth: true
                         onClicked: {
@@ -256,7 +256,7 @@ ApplicationWindow {
                 }
 
                 ItemDelegate {
-                    text: nativeInterface.fileOpen ? qsTr("Save modifications") : qsTr("Save")
+                    text: qsTr("Save")
                     enabled: nativeInterface.fileOpen
                     icon.name: "document-save-symbolic"
                     Layout.fillWidth: true
