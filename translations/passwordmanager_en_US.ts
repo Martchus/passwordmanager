@@ -125,57 +125,57 @@
 <context>
     <name>FieldsDelegate</name>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="128"/>
+        <location filename="../qml/FieldsDelegate.qml" line="127"/>
         <source>Mark as normal field</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="128"/>
+        <location filename="../qml/FieldsDelegate.qml" line="127"/>
         <source>Mark as password field</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="133"/>
+        <location filename="../qml/FieldsDelegate.qml" line="132"/>
         <source>Copy password</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="133"/>
+        <location filename="../qml/FieldsDelegate.qml" line="132"/>
         <source>Copy value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="134"/>
+        <location filename="../qml/FieldsDelegate.qml" line="133"/>
         <source>Copied</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="134"/>
+        <location filename="../qml/FieldsDelegate.qml" line="133"/>
         <source>Unable to access clipboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="138"/>
+        <location filename="../qml/FieldsDelegate.qml" line="137"/>
         <source>Copy TOTP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="145"/>
+        <location filename="../qml/FieldsDelegate.qml" line="144"/>
         <source>Delete field</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="150"/>
+        <location filename="../qml/FieldsDelegate.qml" line="149"/>
         <source>Insert empty field after this</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="160"/>
+        <location filename="../qml/FieldsDelegate.qml" line="159"/>
         <source>Move up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="168"/>
+        <location filename="../qml/FieldsDelegate.qml" line="167"/>
         <source>Move down</source>
         <translation type="unfinished"></translation>
     </message>
@@ -183,52 +183,52 @@
 <context>
     <name>FieldsPage</name>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="33"/>
+        <location filename="../qml/FieldsPage.qml" line="31"/>
         <source>Edit field of %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="66"/>
+        <location filename="../qml/FieldsPage.qml" line="64"/>
         <source>Copied field name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="76"/>
+        <location filename="../qml/FieldsPage.qml" line="74"/>
         <source>Pasted field name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="103"/>
+        <location filename="../qml/FieldsPage.qml" line="101"/>
         <source>Copied password</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="103"/>
+        <location filename="../qml/FieldsPage.qml" line="101"/>
         <source>Copied value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="113"/>
+        <location filename="../qml/FieldsPage.qml" line="111"/>
         <source>Pasted password</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="113"/>
+        <location filename="../qml/FieldsPage.qml" line="111"/>
         <source>Pasted value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="129"/>
+        <location filename="../qml/FieldsPage.qml" line="127"/>
         <source>Mark as password</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="134"/>
+        <location filename="../qml/FieldsPage.qml" line="132"/>
         <source>Show characters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="166"/>
+        <location filename="../qml/FieldsPage.qml" line="164"/>
         <source>TOTP: %1 (%2 remaining)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -280,24 +280,8 @@ File will be saved unencrypted!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="200"/>
-        <source>Create new file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/Main.qml" line="12"/>
-        <location filename="../qml/Main.qml" line="210"/>
         <source>Open existing file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="221"/>
-        <source>Recently opened ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="259"/>
-        <source>Save modifications</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -367,6 +351,26 @@ File will be saved unencrypted!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/Main.qml" line="200"/>
+        <source>Create file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="210"/>
+        <source>Open file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="221"/>
+        <source>Recently opened</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="248"/>
+        <source>Clear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../qml/Main.qml" line="405"/>
         <source>File details</source>
         <translation type="unfinished"></translation>
@@ -399,11 +403,6 @@ File will be saved unencrypted!</source>
     <message>
         <location filename="../qml/Main.qml" line="501"/>
         <source>%1 saved</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/Main.qml" line="248"/>
-        <source>Clear recently opened files</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

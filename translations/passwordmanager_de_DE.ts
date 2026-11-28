@@ -204,57 +204,57 @@
 <context>
     <name>FieldsDelegate</name>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="128"/>
+        <location filename="../qml/FieldsDelegate.qml" line="127"/>
         <source>Mark as normal field</source>
         <translation>Als normales Feld markieren</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="128"/>
+        <location filename="../qml/FieldsDelegate.qml" line="127"/>
         <source>Mark as password field</source>
         <translation>Als Passwortfeld markieren</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="133"/>
+        <location filename="../qml/FieldsDelegate.qml" line="132"/>
         <source>Copy password</source>
         <translation>Passwort kopieren</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="133"/>
+        <location filename="../qml/FieldsDelegate.qml" line="132"/>
         <source>Copy value</source>
         <translation>Wert kopieren</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="134"/>
+        <location filename="../qml/FieldsDelegate.qml" line="133"/>
         <source>Copied</source>
         <translation>Kopiert</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="134"/>
+        <location filename="../qml/FieldsDelegate.qml" line="133"/>
         <source>Unable to access clipboard</source>
         <translation>Fehler beim Zugriff auf die Zwischenablage</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="145"/>
+        <location filename="../qml/FieldsDelegate.qml" line="144"/>
         <source>Delete field</source>
         <translation>Feld löschen</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="150"/>
+        <location filename="../qml/FieldsDelegate.qml" line="149"/>
         <source>Insert empty field after this</source>
         <translation>Leeres Feld nach diesem einfügen</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="160"/>
+        <location filename="../qml/FieldsDelegate.qml" line="159"/>
         <source>Move up</source>
         <translation>Nach oben schieben</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="168"/>
+        <location filename="../qml/FieldsDelegate.qml" line="167"/>
         <source>Move down</source>
         <translation>Nach unten schieben</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsDelegate.qml" line="138"/>
+        <location filename="../qml/FieldsDelegate.qml" line="137"/>
         <source>Copy TOTP</source>
         <translation>TOTP kopieren</translation>
     </message>
@@ -267,52 +267,52 @@
         <translation type="vanished">Bearbeite Feld von </translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="33"/>
+        <location filename="../qml/FieldsPage.qml" line="31"/>
         <source>Edit field of %1</source>
         <translation>Feld von %1 editieren</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="66"/>
+        <location filename="../qml/FieldsPage.qml" line="64"/>
         <source>Copied field name</source>
         <translation>Feldname kopiert</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="76"/>
+        <location filename="../qml/FieldsPage.qml" line="74"/>
         <source>Pasted field name</source>
         <translation>Feldnamen einfügen</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="103"/>
+        <location filename="../qml/FieldsPage.qml" line="101"/>
         <source>Copied password</source>
         <translation>Password kopiert</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="103"/>
+        <location filename="../qml/FieldsPage.qml" line="101"/>
         <source>Copied value</source>
         <translation>Wert kopiert</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="113"/>
+        <location filename="../qml/FieldsPage.qml" line="111"/>
         <source>Pasted password</source>
         <translation>Feldname eingefügt</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="113"/>
+        <location filename="../qml/FieldsPage.qml" line="111"/>
         <source>Pasted value</source>
         <translation>Wert eingefügt</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="129"/>
+        <location filename="../qml/FieldsPage.qml" line="127"/>
         <source>Mark as password</source>
         <translation>Als Password markieren</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="134"/>
+        <location filename="../qml/FieldsPage.qml" line="132"/>
         <source>Show characters</source>
         <translation>Zeichen anzeigen</translation>
     </message>
     <message>
-        <location filename="../qml/FieldsPage.qml" line="166"/>
+        <location filename="../qml/FieldsPage.qml" line="164"/>
         <source>TOTP: %1 (%2 remaining)</source>
         <translation>TOTP: %1 (noch %2 verbleibend)</translation>
     </message>
@@ -435,25 +435,21 @@ File will be saved unencrypted!</source>
 Datei wird unverschlüsselt gespeichert!</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="200"/>
         <source>Create new file</source>
-        <translation>Neue Datei erstellen</translation>
+        <translation type="vanished">Neue Datei erstellen</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="12"/>
-        <location filename="../qml/Main.qml" line="210"/>
         <source>Open existing file</source>
         <translation>Bestehende Datei öffnen</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="221"/>
         <source>Recently opened ...</source>
-        <translation>Kürzlich geöffnet ...</translation>
+        <translation type="vanished">Kürzlich geöffnet ...</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="259"/>
         <source>Save modifications</source>
-        <translation>Änderungen Speichern</translation>
+        <translation type="vanished">Änderungen Speichern</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="259"/>
@@ -503,12 +499,12 @@ Datei wird unverschlüsselt gespeichert!</translation>
     <message>
         <location filename="../qml/Main.qml" line="329"/>
         <source>Undo &quot;%1&quot;</source>
-        <translation>&quot;%1&quot; rückgängig machen</translation>
+        <translation>Rückgängig machen: %1</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="341"/>
         <source>Redo &quot;%1&quot;</source>
-        <translation>&quot;%1&quot; wiederherstellen</translation>
+        <translation>Wiederherstellen: %1</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="353"/>
@@ -520,6 +516,26 @@ Datei wird unverschlüsselt gespeichert!</translation>
         <location filename="../qml/Main.qml" line="368"/>
         <source>About</source>
         <translation>Über</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="200"/>
+        <source>Create file</source>
+        <translation>Datei erstellen</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="210"/>
+        <source>Open file</source>
+        <translation>Datei öffnen</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="221"/>
+        <source>Recently opened</source>
+        <translation>Zuletzt geöffnet</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="248"/>
+        <source>Clear</source>
+        <translation>Liste löschen</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="405"/>
@@ -565,9 +581,8 @@ Datei wird unverschlüsselt gespeichert!</translation>
         <translation>%1 gespeichert</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="248"/>
         <source>Clear recently opened files</source>
-        <translation>Liste kürzlich geöffneter Dateien löschen</translation>
+        <translation type="vanished">Liste kürzlich geöffneter Dateien löschen</translation>
     </message>
 </context>
 <context>
@@ -802,7 +817,7 @@ Datei wird unverschlüsselt gespeichert!</translation>
     <message>
         <location filename="../gui/mainwindow.ui" line="282"/>
         <source>&amp;Open ...</source>
-        <translation>Öffnen</translation>
+        <translation>Öffnen ...</translation>
     </message>
     <message>
         <location filename="../gui/mainwindow.ui" line="285"/>
