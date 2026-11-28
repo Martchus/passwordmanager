@@ -12,8 +12,6 @@ Page {
         Action {
             icon.name: "list-add-symbolic"
             text: qsTr("Add field")
-            property bool visible: !nativeInterface.hasEntryFilter
-            enabled: !nativeInterface.hasEntryFilter
             onTriggered: {
                 const delegateModel = fieldsListView.model
                 const row = delegateModel.rowCount() - 1

@@ -22,7 +22,6 @@ ItemDelegate {
         icon.name: "handle-sort"
         flat: true
         z: 10
-        enabled: !nativeInterface.hasEntryFilter
 
         background: Rectangle {
             color: (dragArea.dragging)
