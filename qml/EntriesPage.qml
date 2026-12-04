@@ -58,14 +58,14 @@ Page {
     BasicDialog {
         id: confirmDeletionDialog
         property string entryDesc: "?"
-        property var entryModelIndex: undefined
 
         standardButtons: Dialog.Ok | Dialog.Cancel
         title: qsTr("Delete %1?").arg(entryDesc)
         onAccepted: {
-            if (entryModelIndex && entryModelIndex.valid) {
-                var parentIndex = entryModel.parent(entryModelIndex)
-                entryModel.removeRows(entryModelIndex.row, 1, parentIndex)
+            const index = treeView.selectionModel.currentIndex
+            if (index.valid) {
+                const parentIndex = entryModel.parent(index)
+                entryModel.removeRows(index.row, 1, parentIndex)
             }
         }
         contentItem: ColumnLayout {
@@ -75,10 +75,13 @@ Page {
         }
 
         function confirmDeletion(entryName, modelIndex) {
+            if (!modelIndex || !modelIndex.valid)
+                return
+
             var isNode = entryModel.isNode(modelIndex)
             var entryType = isNode ? qsTr("category ") : qsTr("account ")
-            this.entryModelIndex = modelIndex
             this.entryDesc = entryType + entryName
+            treeView.selectionModel.setCurrentIndex(modelIndex, ItemSelectionModel.ClearAndSelect)
 
             // skip dialog if undo is supported
             if (nativeInterface.undoStack) {
@@ -95,21 +98,24 @@ Page {
     BasicDialog {
         id: renameDialog
         property string entryDesc: "?"
-        property var entryModelIndex: undefined
         property alias newEntryName: entryNameTextField.text
         property bool entryNew: false
 
         standardButtons: newEntryName.length > 0 ? Dialog.Ok | Dialog.Cancel : Dialog.Cancel
         title: entryNew ? qsTr("Name for new %1").arg(entryDesc) : qsTr("Rename %1").arg(entryDesc)
         onAccepted: {
-            if (entryModelIndex && entryModelIndex.valid) {
-                entryModel.setData(entryModelIndex, newEntryName, Qt.DisplayRole)
+            const index = treeView.selectionModel.currentIndex
+            if (index.valid) {
+                entryModel.setData(index, newEntryName, Qt.DisplayRole)
             }
         }
         onRejected: {
-            if (this.entryNew && entryModelIndex && entryModelIndex.valid) {
-                var parentIndex = entryModel.parent(entryModelIndex)
-                entryModel.removeRows(entryModelIndex.row, 1, parentIndex)
+            if (this.entryNew) {
+                const index = treeView.selectionModel.currentIndex
+                if (index.valid) {
+                    const parentIndex = entryModel.parent(index)
+                    entryModel.removeRows(index.row, 1, parentIndex)
+                }
             }
         }
         contentItem: ColumnLayout {
@@ -122,10 +128,13 @@ Page {
         }
 
         function renameEntry(entryName, modelIndex, isNew) {
+            if (!modelIndex || !modelIndex.valid)
+                return
+
             var isNode = entryModel.isNode(modelIndex)
             var entryType = isNode ? qsTr("category ") : qsTr("account ")
 
-            this.entryModelIndex = modelIndex
+            treeView.selectionModel.setCurrentIndex(modelIndex, ItemSelectionModel.ClearAndSelect)
             this.entryNew = isNew
             if (this.entryNew) {
                 this.entryDesc = entryType
