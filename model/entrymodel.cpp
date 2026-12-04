@@ -86,17 +86,19 @@ Entry *EntryModel::entry(const QModelIndex &index)
  */
 QList<Entry *> EntryModel::takeEntries(int row, int count, const QModelIndex &parent)
 {
-    Entry *const parentEntry = entry(parent);
-    if (!parentEntry || parentEntry->type() != EntryType::Node) {
-        return QList<Entry *>();
+    auto res = QList<Entry *>();
+    auto *const parentEntry = entry(parent);
+    if (!parentEntry || parentEntry->type() != EntryType::Node || count <= 0) {
+        return res;
     }
-    QList<Entry *> res;
-    NodeEntry *const parentNodeEntry = static_cast<NodeEntry *>(parentEntry);
-    int lastIndex = row + count - 1;
-    const vector<Entry *> &children = parentNodeEntry->children();
-    if (lastIndex < 0 || static_cast<size_t>(lastIndex) >= children.size()) {
-        lastIndex = static_cast<int>(children.size() - 1);
+    auto *const parentNodeEntry = static_cast<NodeEntry *>(parentEntry);
+    const auto &children = parentNodeEntry->children();
+    const auto childCount = static_cast<int>(children.size());
+    if (row < 0 || row >= childCount) {
+        return res;
     }
+    const auto lastIndex = count > childCount - row ? childCount - 1 : row + count - 1;
+    res.reserve(lastIndex - row + 1);
     beginRemoveRows(parent, row, lastIndex);
     for (int index = lastIndex; index >= row; --index) {
         Entry *const child = children[static_cast<size_t>(index)];
@@ -185,7 +187,8 @@ QModelIndex EntryModel::parent(const QModelIndex &child) const
         return QModelIndex();
     }
     NodeEntry *const parent = entry->parent();
-    if (parent && (child.row() >= 0 && static_cast<size_t>(child.row()) < parent->children().size())) {
+    const auto row = child.row();
+    if (parent && row >= 0 && static_cast<size_t>(row) < parent->children().size() && parent->children()[static_cast<size_t>(row)] == entry) {
         return createIndex(parent->index() > 0 ? parent->index() : 0, 0, parent);
     }
     return QModelIndex();
@@ -403,11 +406,18 @@ bool EntryModel::insertRows(int row, int count, const QModelIndex &parent)
         return push(make_unique<EntryModelInsertRowsCommand>(this, row, count, parent));
     }
 #endif
-    if (!parent.isValid()) {
+    if (!parent.isValid() || row < 0 || count <= 0) {
         return false;
     }
-    auto *const parentEntry = static_cast<Entry *>(parent.internalPointer());
+    auto *const parentEntry = entry(parent);
     if (!parentEntry || parentEntry->type() != EntryType::Node) {
+        return false;
+    }
+    auto *const parentNodeEntry = static_cast<NodeEntry *>(parentEntry);
+    if (static_cast<size_t>(row) > parentNodeEntry->children().size()) {
+        return false;
+    }
+    if (m_insertType != EntryType::Node && m_insertType != EntryType::Account) {
         return false;
     }
     beginInsertRows(parent, row, row + count - 1);
@@ -421,9 +431,9 @@ bool EntryModel::insertRows(int row, int count, const QModelIndex &parent)
             newEntry = new AccountEntry;
             break;
         default:
-            return false; // should never be reached, just to suppress compiler warning
+            Q_UNREACHABLE();
         }
-        newEntry->setParent(static_cast<NodeEntry *>(parentEntry), row);
+        newEntry->setParent(parentNodeEntry, row);
     }
     endInsertRows();
     return true;
@@ -436,15 +446,20 @@ bool EntryModel::removeRows(int row, int count, const QModelIndex &parent)
         return push(make_unique<EntryModelRemoveRowsCommand>(this, row, count, parent));
     }
 #endif
-    if (!parent.isValid() || count <= 0) {
+    if (!parent.isValid() || row < 0 || count <= 0) {
         return false;
     }
-    auto *const parentEntry = static_cast<Entry *>(parent.internalPointer());
+    auto *const parentEntry = entry(parent);
     if (!parentEntry || parentEntry->type() != EntryType::Node) {
         return false;
     }
+    auto *const parentNodeEntry = static_cast<NodeEntry *>(parentEntry);
+    const auto childCount = static_cast<int>(parentNodeEntry->children().size());
+    if (row > childCount || count > childCount - row) {
+        return false;
+    }
     beginRemoveRows(parent, row, row + count - 1);
-    static_cast<NodeEntry *>(parentEntry)->deleteChildren(row, row + count);
+    parentNodeEntry->deleteChildren(row, row + count);
     endRemoveRows();
     return true;
 }
@@ -569,6 +584,7 @@ bool EntryModel::dropMimeData(const QMimeData *data, Qt::DropAction action, int 
     // decode and insert
     QByteArray encoded(data->data(format));
     QDataStream stream(&encoded, QIODevice::ReadOnly);
+    auto moved = false;
     while (!stream.atEnd()) {
         quint32 size;
         stream >> size;
@@ -584,10 +600,10 @@ bool EntryModel::dropMimeData(const QMimeData *data, Qt::DropAction action, int 
         }
         auto *const srcParentEntry = entry->parent();
         if (srcParentEntry) {
-            moveRows(index(srcParentEntry), entry->index(), 1, parent, row);
+            moved = moveRows(index(srcParentEntry), entry->index(), 1, parent, row) || moved;
         }
     }
-    return false;
+    return moved;
 }
 
 Qt::DropActions EntryModel::supportedDropActions() const
