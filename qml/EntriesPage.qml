@@ -169,9 +169,13 @@ Page {
             width: treeView.width
             rightPadding: 48
 
-            readonly property var currentModelIndex: treeDelegate.treeView.index(treeDelegate.row, treeDelegate.column)
+            // Do not cache the model index here. QSortFilterProxyModel invalidates its internal
+            // index mapping when the filter changes so a cached index may refer to freed memory.
+            function entryIndex() {
+                return treeView.index(treeDelegate.row, treeDelegate.column)
+            }
 
-            icon.name: entryModel.isNode(currentModelIndex) ? "folder-symbolic" : "view-list-details-symbolic"
+            icon.name: model.isNode ? "folder-symbolic" : "view-list-details-symbolic"
 
             background: Rectangle {
                 color: (treeDelegate.current || treeDelegate.selected)
@@ -188,7 +192,7 @@ Page {
                 icon.name: "handle-sort"
                 flat: true
                 z: 10
-                enabled: !nativeInterface.hasEntryFilter && currentModelIndex !== entryModel.index(0, 0)
+                enabled: !nativeInterface.hasEntryFilter && treeDelegate.depth > 0
                 visible: enabled
 
                 background: Rectangle {
@@ -221,8 +225,12 @@ Page {
                         var deltaY = currentY - startY
                         var itemHeight = treeDelegate.height
 
-                        var parentIndex = entryModel.parent(currentModelIndex)
-                        var siblingRow = currentModelIndex.row
+                        const index = treeDelegate.entryIndex()
+                        if (!index.valid)
+                            return
+
+                        var parentIndex = entryModel.parent(index)
+                        var siblingRow = index.row
 
                         if (deltaY > itemHeight / 2) {
                             if (siblingRow < entryModel.rowCount(parentIndex) - 1) {
@@ -256,25 +264,37 @@ Page {
                 anchors.bottom: parent.bottom
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onClicked: (mouse) => {
-                    treeView.selectionModel.setCurrentIndex(currentModelIndex, ItemSelectionModel.ClearAndSelect)
+                    const index = treeDelegate.entryIndex()
+                    if (!index.valid)
+                        return
+
+                    treeView.selectionModel.setCurrentIndex(index, ItemSelectionModel.ClearAndSelect)
                     if (mouse.button === Qt.RightButton) {
                         entryContextMenu.showCenteredIn(dragHandle)
                     } else {
-                        if (entryModel.isNode(currentModelIndex)) {
+                        if (entryModel.isNode(index)) {
                             treeView.toggleExpanded(treeDelegate.row)
                         } else {
-                            nativeInterface.currentAccountIndex = currentModelIndex
+                            nativeInterface.currentAccountIndex = index
                             root.pushAccountEdit()
                         }
                     }
                 }
                 onDoubleClicked: (mouse) => {
-                    if (mouse.button === Qt.LeftButton && entryModel.isNode(currentModelIndex)) {
+                    if (mouse.button !== Qt.LeftButton)
+                        return
+
+                    const index = treeDelegate.entryIndex()
+                    if (index.valid && entryModel.isNode(index)) {
                         treeView.toggleExpanded(treeDelegate.row)
                     }
                 }
                 onPressAndHold: {
-                    treeView.selectionModel.setCurrentIndex(currentModelIndex, ItemSelectionModel.ClearAndSelect)
+                    const index = treeDelegate.entryIndex()
+                    if (!index.valid)
+                        return
+
+                    treeView.selectionModel.setCurrentIndex(index, ItemSelectionModel.ClearAndSelect)
                     entryContextMenu.showCenteredIn(dragHandle)
                 }
             }
@@ -286,7 +306,10 @@ Page {
                     icon.name: "edit-cut-symbolic"
                     text: qsTr("Cut")
                     onTriggered: {
-                        nativeInterface.cutEntry(currentModelIndex)
+                        const index = treeDelegate.entryIndex()
+                        if (!index.valid)
+                            return
+                        nativeInterface.cutEntry(index)
                         showPassiveNotification(qsTr("Cut %1").arg(model.display))
                     }
                 }
@@ -296,7 +319,9 @@ Page {
                     visible: nativeInterface.canPaste
                     height: visible ? implicitHeight : 0
                     onTriggered: {
-                        var targetFolderIndex = currentModelIndex
+                        var targetFolderIndex = treeDelegate.entryIndex()
+                        if (!targetFolderIndex.valid)
+                            return
                         if (!entryModel.isNode(targetFolderIndex)) {
                             targetFolderIndex = entryModel.parent(targetFolderIndex)
                         }
@@ -311,32 +336,38 @@ Page {
                 MenuItem {
                     icon.name: "edit-delete-symbolic"
                     text: qsTr("Delete")
-                    onTriggered: confirmDeletionDialog.confirmDeletion(model.display, currentModelIndex)
+                    onTriggered: confirmDeletionDialog.confirmDeletion(model.display, treeDelegate.entryIndex())
                 }
                 MenuItem {
                     icon.name: "edit-rename-symbolic"
                     text: qsTr("Rename")
-                    onTriggered: renameDialog.renameEntry(model.display, currentModelIndex, false)
+                    onTriggered: renameDialog.renameEntry(model.display, treeDelegate.entryIndex(), false)
                 }
                 MenuItem {
                     icon.name: "go-up-symbolic"
                     text: qsTr("Move up")
-                    visible: currentModelIndex.row > 0
+                    visible: treeDelegate.entryIndex().row > 0
                     height: visible ? implicitHeight : 0
                     onTriggered: {
-                        var parentIndex = entryModel.parent(currentModelIndex)
-                        var row = currentModelIndex.row
+                        const index = treeDelegate.entryIndex()
+                        if (!index.valid)
+                            return
+                        const parentIndex = entryModel.parent(index)
+                        const row = index.row
                         entryModel.moveRows(parentIndex, row, 1, parentIndex, row - 1)
                     }
                 }
                 MenuItem {
                     icon.name: "go-down-symbolic"
                     text: qsTr("Move down")
-                    visible: currentModelIndex.row < entryModel.rowCount(entryModel.parent(currentModelIndex)) - 1
+                    visible: treeDelegate.entryIndex().row < entryModel.rowCount(entryModel.parent(treeDelegate.entryIndex())) - 1
                     height: visible ? implicitHeight : 0
                     onTriggered: {
-                        var parentIndex = entryModel.parent(currentModelIndex)
-                        var row = currentModelIndex.row
+                        const index = treeDelegate.entryIndex()
+                        if (!index.valid)
+                            return
+                        const parentIndex = entryModel.parent(index)
+                        const row = index.row
                         entryModel.moveRows(parentIndex, row, 1, parentIndex, row + 2)
                     }
                 }
