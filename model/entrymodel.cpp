@@ -59,6 +59,7 @@ QHash<int, QByteArray> EntryModel::roleNames() const
     static const QHash<int, QByteArray> roles{
         { Qt::DisplayRole, "display" },
         { EntryModelRoles::DefaultExpandedRole, "isDefaultExpanded" },
+        { EntryModelRoles::IsNodeRole, "isNode" },
     };
     return roles;
 }
@@ -250,6 +251,8 @@ QVariant EntryModel::data(const QModelIndex &index, int role) const
     }
     case DefaultExpandedRole:
         return entry->type() == EntryType::Node && static_cast<const NodeEntry *>(entry)->isExpandedByDefault();
+    case IsNodeRole:
+        return entry->type() == EntryType::Node;
     default:;
     }
     return QVariant();

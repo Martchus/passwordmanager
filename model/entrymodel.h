@@ -27,6 +27,7 @@ namespace QtGui {
 enum EntryModelRoles {
     SerializedRole = Qt::UserRole + 1, /**< the entry (including descendants) in serialized from (QByteArray) */
     DefaultExpandedRole, /**< whether the entry should be expanded by default */
+    IsNodeRole, /**< whether the entry is a node (rather than an account) */
 };
 
 class EntryModel : public QAbstractItemModel
