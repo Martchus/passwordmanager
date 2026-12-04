@@ -23,7 +23,11 @@ EntryFilterModel::EntryFilterModel(QObject *parent)
 
 bool EntryFilterModel::isNode(const QModelIndex &parent) const
 {
-    return m_sourceModel->isNode(mapToSource(parent));
+    if (!m_sourceModel || !parent.isValid() || parent.model() != this) {
+        return false;
+    }
+    const auto sourceIndex = mapToSource(parent);
+    return sourceIndex.isValid() && m_sourceModel->isNode(sourceIndex);
 }
 
 void EntryFilterModel::setSourceModel(QAbstractItemModel *sourceModel)
@@ -56,6 +60,10 @@ void EntryFilterModel::setInsertTypeToAccount()
 
 bool EntryFilterModel::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
 {
+    if (!sourceModel()) {
+        return false;
+    }
+
     // just use default implementation
     if (QSortFilterProxyModel::filterAcceptsRow(sourceRow, sourceParent)) {
         return true;
@@ -72,7 +80,11 @@ bool EntryFilterModel::filterAcceptsRow(int sourceRow, const QModelIndex &source
 
 bool EntryFilterModel::hasAcceptedChildren(const QModelIndex &index) const
 {
-    for (int i = 0, rowCount = sourceModel()->rowCount(index); i < rowCount; ++i) {
+    const auto *const model = sourceModel();
+    if (!model) {
+        return false;
+    }
+    for (int i = 0, rowCount = model->rowCount(index); i < rowCount; ++i) {
         if (filterAcceptsRow(i, index)) {
             return true;
         }
