@@ -112,7 +112,7 @@ public Q_SLOTS:
     bool showNativeFileDialog(bool existing, bool createNew);
     bool showToast(const QString &message);
     bool performHapticFeedback();
-    void handleFileSelectionAccepted(const QString &filePath, const QString &nativeUrl, bool existing, bool createNew);
+    void handleFileSelectionAccepted(const QUrl &filePath, const QString &nativeUrl, bool existing, bool createNew);
 #if defined(Q_OS_ANDROID) && defined(CPP_UTILITIES_USE_NATIVE_FILE_BUFFER)
     void handleFileSelectionAcceptedDescriptor(const QString &nativeUrl, const QString &fileName, int fileDescriptor, bool existing, bool createNew);
 #endif

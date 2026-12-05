@@ -29,6 +29,7 @@
 #include <QIcon>
 #include <QSettings>
 #include <QStringBuilder>
+#include <QUrl>
 
 #include <cassert>
 #include <stdexcept>
@@ -283,7 +284,7 @@ bool Controller::showNativeFileDialog(bool existing, bool createNew)
 #endif
 }
 
-void Controller::handleFileSelectionAccepted(const QString &filePath, const QString &nativeUrl, bool existing, bool createNew)
+void Controller::handleFileSelectionAccepted(const QUrl &filePath, const QString &nativeUrl, bool existing, bool createNew)
 {
     m_nativeUrl = nativeUrl;
 
@@ -294,7 +295,7 @@ void Controller::handleFileSelectionAccepted(const QString &filePath, const QStr
         if (!saveAs) {
             m_file.clear();
         }
-        setFilePath(filePath);
+        setFilePath(filePath.toLocalFile());
     }
     cout << "path is still " << m_file.path() << " (2)" << endl;
 
@@ -331,7 +332,7 @@ void Controller::handleFileSelectionAcceptedDescriptor(
     }
 
     emit filePathChanged(m_filePath = m_fileName = fileName);
-    handleFileSelectionAccepted(QString(), nativeUrl, existing, createNew);
+    handleFileSelectionAccepted(QUrl(), nativeUrl, existing, createNew);
 }
 #endif
 
