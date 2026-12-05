@@ -297,7 +297,6 @@ void Controller::handleFileSelectionAccepted(const QUrl &filePath, const QString
         }
         setFilePath(filePath.toLocalFile());
     }
-    cout << "path is still " << m_file.path() << " (2)" << endl;
 
     if (!saveAs) {
         resetFileStatus();
