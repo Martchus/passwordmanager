@@ -12,6 +12,7 @@
 
 #include <passwordfile/io/cryptoexception.h>
 #include <passwordfile/io/entry.h>
+#include <passwordfile/io/parsingexception.h>
 
 #include <passwordfile/util/openssl.h>
 
@@ -649,11 +650,13 @@ bool MainWindow::openFile(const QString &path, PasswordFileOpenFlags openFlags)
     }
 
     // load the contents of the file
-    QString msg;
+    auto msg = QString();
     try {
         m_file.load();
     } catch (const CryptoException &e) {
         msg = tr("The file couldn't be decrypted.\nOpenSSL error queue: %1").arg(QString::fromLocal8Bit(e.what()));
+    } catch (const Io::ParsingException &e) {
+        msg = tr("Unable to parse the file: %1").arg(QString::fromLocal8Bit(e.what()));
     } catch (const std::ios_base::failure &failure) {
         try {
             msg = QString::fromLocal8Bit(failure.what());
@@ -1046,8 +1049,8 @@ bool MainWindow::saveFile()
         m_file.save(saveOptions());
     } catch (const CryptoException &ex) {
         msg = tr("The password list couldn't be saved due to encryption failure.\nOpenSSL error queue: %1").arg(QString::fromLocal8Bit(ex.what()));
-    } catch (const std::ios_base::failure &failure) {
-        msg = QString::fromLocal8Bit(failure.what());
+    } catch (const std::runtime_error &e) {
+        msg = tr("Unable to save the file: %1").arg(QString::fromLocal8Bit(e.what()));
     }
     // show status
     if (!msg.isEmpty()) {
@@ -1081,7 +1084,7 @@ void MainWindow::exportFile()
     QString errmsg;
     try {
         m_file.exportToTextfile(targetPath.toStdString());
-    } catch (const std::ios_base::failure &failure) {
+    } catch (const std::runtime_error &failure) {
         errmsg = tr("An IO error occurred when exporting the password list: %1").arg(QString::fromLocal8Bit(failure.what()));
     }
     if (errmsg.isEmpty()) {
