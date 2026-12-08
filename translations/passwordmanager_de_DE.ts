@@ -479,7 +479,7 @@ Datei wird unverschlüsselt gespeichert!</translation>
     <message>
         <location filename="../qml/Main.qml" line="294"/>
         <source>Details</source>
-        <translation>Einzelheiten</translation>
+        <translation>Details</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="305"/>
